@@ -27,3 +27,16 @@ def run_tool(script, *args):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     return subprocess.run(command, capture_output=True, text=True,
                           encoding="utf-8", env=env)
+
+
+def run_example(name, memory_size=None):
+    """Ассемблирует пример, выполняет его и возвращает Machine."""
+    from assembler import parse_program, to_machine_code
+    from interpreter import DATA_MEMORY_SIZE, Machine
+    from isa import decode_program
+
+    code = to_machine_code(parse_program(read_text(example(name))))
+    machine = Machine(decode_program(code),
+                      memory_size or DATA_MEMORY_SIZE)
+    machine.run()
+    return machine

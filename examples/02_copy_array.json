@@ -1,0 +1,22 @@
+[
+  {"op": "load_const", "arg": 11, "comment": "src[0] = 11"},
+  {"op": "write", "arg": 10, "comment": "адрес 10"},
+  {"op": "load_const", "arg": 22, "comment": "src[1] = 22"},
+  {"op": "write", "arg": 11, "comment": "адрес 11"},
+  {"op": "load_const", "arg": 33, "comment": "src[2] = 33"},
+  {"op": "write", "arg": 12, "comment": "адрес 12"},
+  {"op": "load_const", "arg": 44, "comment": "src[3] = 44"},
+  {"op": "write", "arg": 13, "comment": "адрес 13"},
+  {"op": "load_const", "arg": 55, "comment": "src[4] = 55"},
+  {"op": "write", "arg": 14, "comment": "адрес 14"},
+  {"op": "read", "arg": 10, "comment": "acc = src[0]"},
+  {"op": "write", "arg": 20, "comment": "dst[0] = acc"},
+  {"op": "read", "arg": 11, "comment": "acc = src[1]"},
+  {"op": "write", "arg": 21, "comment": "dst[1] = acc"},
+  {"op": "read", "arg": 12, "comment": "acc = src[2]"},
+  {"op": "write", "arg": 22, "comment": "dst[2] = acc"},
+  {"op": "read", "arg": 13, "comment": "acc = src[3]"},
+  {"op": "write", "arg": 23, "comment": "dst[3] = acc"},
+  {"op": "read", "arg": 14, "comment": "acc = src[4]"},
+  {"op": "write", "arg": 24, "comment": "dst[4] = acc"}
+]

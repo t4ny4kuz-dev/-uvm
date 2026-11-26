@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from errors import AssemblerError
+from errors import AssemblerError, DecodeError
 
 OPCODE_BITS = 4
 OPCODE_MASK = (1 << OPCODE_BITS) - 1
@@ -61,3 +61,31 @@ def encode(instruction):
     check_operand(spec, instruction.b)
     value = instruction.a | (instruction.b << OPCODE_BITS)
     return value.to_bytes(spec.size, BYTE_ORDER)
+
+
+def decode_at(data, offset):
+    """Декодирует команду по смещению offset: (команда, размер в байтах)."""
+    code = data[offset] & OPCODE_MASK
+    spec = BY_CODE.get(code)
+    if spec is None:
+        raise DecodeError(
+            f"смещение {offset}: неизвестный код команды {code}")
+    chunk = data[offset:offset + spec.size]
+    if len(chunk) < spec.size:
+        raise DecodeError(
+            f"смещение {offset}: команда {spec.name} обрезана")
+    operand = int.from_bytes(chunk, BYTE_ORDER) >> OPCODE_BITS
+    if operand >= operand_limit(spec):
+        raise DecodeError(
+            f"смещение {offset}: зарезервированные биты не равны нулю")
+    return Instruction(code, operand), spec.size
+
+
+def decode_program(data):
+    """Декодирует двоичный файл в список команд (память команд)."""
+    program, offset = [], 0
+    while offset < len(data):
+        instruction, size = decode_at(data, offset)
+        program.append(instruction)
+        offset += size
+    return program
