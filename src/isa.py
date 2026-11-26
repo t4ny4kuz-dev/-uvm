@@ -53,3 +53,11 @@ def check_operand(spec, operand):
         raise AssemblerError(
             f"{spec.name}: значение {operand} вне диапазона "
             f"0..{operand_limit(spec) - 1}")
+
+
+def encode(instruction):
+    """Кодирует команду в байты: A в битах 0-3, B с бита 4, little-endian."""
+    spec = BY_CODE[instruction.a]
+    check_operand(spec, instruction.b)
+    value = instruction.a | (instruction.b << OPCODE_BITS)
+    return value.to_bytes(spec.size, BYTE_ORDER)

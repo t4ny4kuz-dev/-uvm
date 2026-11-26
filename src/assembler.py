@@ -3,7 +3,7 @@
 import json
 
 from errors import AssemblerError
-from isa import BY_NAME, Instruction, check_operand
+from isa import BY_NAME, Instruction, check_operand, encode
 
 ALLOWED_KEYS = {"op", "arg", "comment"}
 REQUIRED_KEYS = ("op", "arg")
@@ -60,3 +60,13 @@ def parse_program(text):
 def format_fields(instruction):
     """Возвращает поля команды в виде 'A=6, B=283'."""
     return f"A={instruction.a}, B={instruction.b}"
+
+
+def to_machine_code(program):
+    """Преобразует список команд в машинный код (bytes)."""
+    return b"".join(encode(instruction) for instruction in program)
+
+
+def format_bytes(data):
+    """Форматирует байты в виде '0xB6, 0x11, 0x00, 0x00'."""
+    return ", ".join(f"0x{byte:02X}" for byte in data)
