@@ -1,0 +1,6 @@
+[
+  {"op": "load_const", "arg": 283, "comment": "тест: A=6, B=283"},
+  {"op": "read", "arg": 242, "comment": "тест: A=9, B=242"},
+  {"op": "write", "arg": 780, "comment": "тест: A=0, B=780"},
+  {"op": "ge", "arg": 399, "comment": "тест: A=10, B=399"}
+]

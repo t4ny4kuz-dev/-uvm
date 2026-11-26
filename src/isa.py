@@ -1,0 +1,55 @@
+"""Набор команд УВМ (вариант 15): коды, размеры и поля команд."""
+
+from dataclasses import dataclass
+
+from errors import AssemblerError
+
+OPCODE_BITS = 4
+OPCODE_MASK = (1 << OPCODE_BITS) - 1
+BYTE_ORDER = "little"
+
+LOAD_CONST = 6
+READ = 9
+WRITE = 0
+GE = 10
+
+
+@dataclass(frozen=True)
+class OpSpec:
+    """Описание команды: мнемоника, код A, размер и ширина поля B."""
+
+    name: str
+    code: int
+    size: int
+    operand_bits: int
+
+
+SPECS = (
+    OpSpec("load_const", LOAD_CONST, 4, 27),
+    OpSpec("read", READ, 5, 29),
+    OpSpec("write", WRITE, 5, 29),
+    OpSpec("ge", GE, 5, 29),
+)
+BY_NAME = {spec.name: spec for spec in SPECS}
+BY_CODE = {spec.code: spec for spec in SPECS}
+
+
+@dataclass(frozen=True)
+class Instruction:
+    """Команда в промежуточном представлении: поля A и B."""
+
+    a: int
+    b: int
+
+
+def operand_limit(spec):
+    """Возвращает исключённую верхнюю границу значения поля B."""
+    return 1 << spec.operand_bits
+
+
+def check_operand(spec, operand):
+    """Проверяет, что значение помещается в поле B команды."""
+    if operand < 0 or operand >= operand_limit(spec):
+        raise AssemblerError(
+            f"{spec.name}: значение {operand} вне диапазона "
+            f"0..{operand_limit(spec) - 1}")
