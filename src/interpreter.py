@@ -3,7 +3,7 @@
 import csv
 
 from errors import ExecutionError
-from isa import LOAD_CONST, READ, WRITE
+from isa import GE, LOAD_CONST, READ, WRITE
 
 DATA_MEMORY_SIZE = 65536
 DUMP_HEADER = ("address", "value")
@@ -22,6 +22,7 @@ class Machine:
             LOAD_CONST: self._load_const,
             READ: self._read,
             WRITE: self._write,
+            GE: self._ge,
         }
 
     def _address(self, address):
@@ -43,6 +44,11 @@ class Machine:
     def _write(self, operand):
         """Запись в память: данные[B] = аккумулятор."""
         self.data[self._address(operand)] = self.accumulator
+
+    def _ge(self, operand):
+        """Операция '>=': аккумулятор = (аккумулятор >= память[B])."""
+        value = self.data[self._address(operand)]
+        self.accumulator = int(self.accumulator >= value)
 
     def step(self):
         """Выполняет одну команду по счётчику команд."""

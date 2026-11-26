@@ -1,0 +1,20 @@
+[
+  {"op": "load_const", "arg": 5, "comment": "m[0] = 5"},
+  {"op": "write", "arg": 0, "comment": "адрес 0"},
+  {"op": "load_const", "arg": 5, "comment": "m[1] = 5"},
+  {"op": "write", "arg": 1, "comment": "адрес 1"},
+  {"op": "load_const", "arg": 9, "comment": "m[2] = 9"},
+  {"op": "write", "arg": 2, "comment": "адрес 2"},
+  {"op": "load_const", "arg": 7, "comment": "7 >= 5"},
+  {"op": "ge", "arg": 0, "comment": "-> 1"},
+  {"op": "write", "arg": 10, "comment": "m[10]"},
+  {"op": "load_const", "arg": 5, "comment": "5 >= 5"},
+  {"op": "ge", "arg": 1, "comment": "-> 1"},
+  {"op": "write", "arg": 11, "comment": "m[11]"},
+  {"op": "load_const", "arg": 5, "comment": "5 >= 9"},
+  {"op": "ge", "arg": 2, "comment": "-> 0"},
+  {"op": "write", "arg": 12, "comment": "m[12]"},
+  {"op": "read", "arg": 2, "comment": "acc = m[2] = 9"},
+  {"op": "ge", "arg": 0, "comment": "9 >= 5 -> 1"},
+  {"op": "write", "arg": 13, "comment": "m[13]"}
+]
